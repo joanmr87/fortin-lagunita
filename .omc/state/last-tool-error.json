@@ -1,7 +1,0 @@
-{
-  "tool_name": "mcp__Claude_Browser__browser_batch",
-  "tool_input_preview": "{\"actions\":[{\"name\":\"navigate\",\"input\":{\"url\":\"http://localhost:4173/?v=2\",\"tabId\":\"tab-2\"}},{\"name\":\"computer\",\"input\":{\"action\":\"wait\",\"duration\":3,\"tabId\":\"tab-2\"}},{\"name\":\"computer\",\"input\":{\"act...",
-  "error": "[navigate] navigated to http://localhost:4173/?v=2\n\n\nTab Context:\n- Executed on tabId: tab-2\n- Available tabs:\n  • tabId tab-2: \"Fortín Lagunita · Balneario y camping en Ingeniero Huergo\" (\"http://localhost:4173/?v=2\")\n- Viewport: emulating 1440x900 (you set this; reset it with preset \"desktop\" when you finish testing; the app also clears it when your turn ends or the pane's width changes)\n[computer:wait] waited 3s\n\n\nTab Context:\n- Executed on tabId: tab-2\n- Available tabs:\n  • tabId tab-2: \"For...",
-  "timestamp": "2026-12-09T20:11:29.023Z",
-  "retry_count": 1
-}

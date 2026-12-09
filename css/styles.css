@@ -1,27 +1,34 @@
 /* Fortín Lagunita · propuesta de renovación 2026
    Paleta tomada del río (azules), la arena y el flyer oficial de temporada (amarillo sol, rosa). */
 :root {
-  --deep: #0a3d55;
-  --river: #0b5f7a;
-  --teal: #0f8a94;
-  --aqua: #6fdbe0;
-  --foam: #e6f7f8;
-  --sand: #f5eee1;
-  --sand-2: #ece2cf;
-  --sun: #ffc531;
-  --sun-ink: #2b1d00;
-  --pink: #e23d78;
-  --ink: #0d2530;
-  --muted: #4b5f68;
-  --line: rgba(13, 37, 48, .12);
+  /* Sistema visual de la Municipalidad de Ingeniero Huergo y del logo del Fortín:
+     magenta de las piezas oficiales, carmín y azul rey del cartel, cielo, amarillo sol. */
+  --navy: #102a6b;
+  --royal: #0b40b8;
+  --sky: #4f9bf0;
+  --pink: #f5077f;
+  --crimson: #8c1f4f;
+  --deep: var(--navy);
+  --river: var(--royal);
+  --teal: var(--pink);
+  --aqua: #8cc8ff;
+  --foam: #e3f0ff;
+  --sand: #f5f9ff;
+  --sand-2: #e4effd;
+  --sun: #ffe205;
+  --sun-ink: #102a6b;
+  --ink: #0f1f4d;
+  --muted: #45527a;
+  --line: rgba(16, 42, 107, .12);
   --white: #fff;
 
-  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
-  --font-text: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: "Anton", "Arial Narrow", sans-serif;
+  --font-text: "Montserrat", system-ui, sans-serif;
+  --font-script: "Kaushan Script", cursive;
 
   --wrap: 1240px;
   --gut: clamp(20px, 5vw, 72px);
-  --nav: 76px;
+  --nav: 80px;
   --r: 22px;
   --r-sm: 14px;
   --ease: cubic-bezier(.22, 1, .36, 1);
@@ -327,4 +334,76 @@ p { margin: 0; }
   .hero__img { animation: none; transform: none; }
   .js .reveal { opacity: 1; transform: none; }
   .story__text .w { color: #fff; }
+}
+
+
+/* ===== Estilo municipal: tipografía, etiquetas píldora, logo ===== */
+h2 { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; letter-spacing: .005em; line-height: .98; color: var(--royal); font-size: clamp(38px, 5.2vw, 76px); }
+.section--water h2, .story h2, .footer h2 { color: #fff; }
+h3 { font-family: var(--font-text); font-weight: 800; letter-spacing: -.01em; }
+.season__head h2 span { color: var(--pink); }
+.stat__n, .stat__u, .rows b, .svc b, .hours__v, .split__meta b, .contact__v, .steps li::before { font-family: var(--font-display); font-weight: 400; letter-spacing: .01em; }
+.stat__n { font-size: clamp(48px, 6vw, 80px); color: var(--royal); }
+.stat__u { font-size: 28px; }
+.rows b { font-size: 34px; }
+.svc b { font-size: 28px; }
+.contact__v { font-size: 36px; color: var(--royal); }
+.contact__v--sm { font-family: var(--font-text); font-weight: 700; font-size: 17px; }
+.menu a { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: 40px; }
+.price-card h3 { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: 32px; letter-spacing: .01em; }
+.story__text { font-family: var(--font-text); font-weight: 800; }
+
+.eyebrow { background: var(--pink); color: #fff; padding: 8px 16px; border-radius: 999px; font: 800 13px/1 var(--font-text); text-transform: uppercase; letter-spacing: .06em; box-shadow: 0 6px 18px -8px rgba(245, 7, 127, .7); }
+.eyebrow::before { content: "✦"; width: auto; height: auto; background: none; font-size: 12px; }
+.section--water .eyebrow, .story .eyebrow { color: #fff; }
+
+.btn { font: 800 15px/1 var(--font-text); text-transform: uppercase; letter-spacing: .03em; }
+.btn--sun { --bg: var(--pink); --fg: #fff; box-shadow: 0 10px 24px -12px rgba(245, 7, 127, .9); }
+.btn--deep { --bg: var(--royal); --fg: #fff; }
+.btn--yellow { --bg: var(--sun); --fg: var(--navy); }
+
+/* Nav con el logo del cartel */
+.nav__logo img { height: 52px; width: auto; filter: drop-shadow(0 2px 6px rgba(0, 20, 60, .35)); transition: height .4s var(--ease); }
+.nav.is-solid { background: rgba(255, 255, 255, .9); }
+.nav.is-solid .nav__logo img { filter: none; }
+.nav__links a { font-weight: 700; }
+
+/* Hero */
+.hero__shade { background: linear-gradient(180deg, rgba(16, 42, 107, .55) 0%, rgba(16, 42, 107, 0) 26%, rgba(16, 42, 107, 0) 42%, rgba(16, 42, 107, .72) 100%); }
+.hero__logo { margin: 18px 0 6px; line-height: 0; }
+.hero__logo img { width: clamp(280px, 44vw, 620px); height: auto; filter: drop-shadow(0 0 2px #fff) drop-shadow(0 14px 30px rgba(0, 20, 60, .45)); transform-origin: 30% 80%; animation: pop 1.1s var(--ease) .25s both; }
+@keyframes pop { from { opacity: 0; transform: scale(.7) rotate(-4deg); } 60% { opacity: 1; } to { opacity: 1; transform: none; } }
+.hero__tag { font: 400 clamp(26px, 3vw, 40px)/1.15 var(--font-script); color: var(--sun); text-shadow: 0 3px 0 var(--crimson), 0 8px 24px rgba(0, 20, 60, .5); margin-bottom: 14px; }
+.pill { background: var(--pink); border-color: transparent; text-transform: uppercase; font-weight: 800; letter-spacing: .05em; font-size: 13px; }
+.pill .dot { background: var(--sun); }
+.sparkle { position: absolute; z-index: 2; color: #fff; font-size: 26px; pointer-events: none; animation: twinkle 2.6s ease-in-out infinite; text-shadow: 0 0 12px rgba(255, 255, 255, .9); }
+.sparkle--a { left: 52%; top: 24%; }
+.sparkle--b { left: 8%; top: 22%; font-size: 18px; animation-delay: .8s; }
+.sparkle--c { right: 18%; top: 34%; font-size: 34px; color: var(--sun); animation-delay: 1.5s; }
+@keyframes twinkle { 0%, 100% { opacity: .15; transform: scale(.6) rotate(0); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
+
+/* Tarjetas y detalles con el magenta */
+.tile:hover::after { box-shadow: inset 0 0 0 4px var(--pink); }
+.tile::before { background: linear-gradient(180deg, transparent 40%, rgba(16, 42, 107, .85)); }
+.feature { background: #fff; border-top: 4px solid var(--pink); }
+.feature:nth-child(4n+2) { border-top-color: var(--royal); }
+.feature:nth-child(4n+3) { border-top-color: var(--sun); }
+.feature:nth-child(4n) { border-top-color: var(--sky); }
+.feature::before { background: linear-gradient(180deg, rgba(79,155,240,0), rgba(79,155,240,.18)); }
+.rules li { background: #fff; }
+.split__meta div { border-color: transparent; box-shadow: 0 6px 20px -14px rgba(16, 42, 107, .5); }
+.section--water { background: radial-gradient(1100px 600px at 85% -10%, #2f86e8, transparent 60%), linear-gradient(180deg, var(--royal), var(--navy)); }
+.hours div { background: rgba(0, 10, 40, .25); }
+.video__play { background: var(--pink); }
+.video__play svg { fill: #fff; }
+.fab { background: var(--pink); }
+.fab svg { fill: #fff; }
+.steps li::before { background: var(--pink); color: #fff; }
+
+/* Footer con el logo */
+.footer__logo { width: clamp(220px, 28vw, 380px); height: auto; filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1px #fff); }
+.footer__muni { margin-top: 18px; font: 800 14px/1.3 var(--font-text); text-transform: uppercase; letter-spacing: .08em; color: var(--aqua); }
+@media (max-width: 600px) {
+  .nav__logo img { height: 42px; }
+  .rows b { font-size: 30px; }
 }
